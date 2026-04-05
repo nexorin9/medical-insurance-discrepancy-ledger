@@ -1,0 +1,51 @@
+# Environment
+.env
+.venv/
+venv/
+.venv
+
+# Data & Output
+data/*.csv
+data/*.xlsx
+data/*.json
+output/*.csv
+output/*.xlsx
+logs/*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+*.whl
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.tox/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Score & Round metadata
+score.json
+progress.txt
+task.json

@@ -1,0 +1,272 @@
+# 医保差异归因台账工具配置文件
+# Medical Insurance Discrepancy Ledger Configuration
+
+# HIS字段映射（支持多种常见命名）
+his_field_mapping:
+  patient_id:
+    - patient_id
+    - patientid
+    - 患者id
+    - 患者ID
+    - patient_no
+  inpatient_no:
+    - inpatient_no
+    - inpatientno
+    - 住院号
+    - hospitalization_no
+  icd10:
+    - icd10
+    - icd_10
+    - ICD10
+    - diagnostic_code
+    - 诊断编码
+  item_code:
+    - item_code
+    - itemcode
+    - 项目代码
+    - charge_code
+    - 收费代码
+  item_name:
+    - item_name
+    - itemname
+    - 项目名称
+    - charge_name
+    - 收费名称
+    - item
+  quantity:
+    - quantity
+    - qty
+    - 数量
+    - num
+  unit_price:
+    - unit_price
+    - unitprice
+    - 单价
+    - price
+    - price_per_unit
+  amount:
+    - amount
+    - amt
+    - 金额
+    - total
+    - total_amount
+  settlement_date:
+    - settlement_date
+    - settlementdate
+    - 结算日期
+    - date
+    - 结算时间
+  department:
+    - department
+    - dept
+    - 科室
+    - department_name
+
+# 医保字段映射（支持多种常见命名）
+insurance_field_mapping:
+  patient_id:
+    - patient_id
+    - patientid
+    - 患者id
+    - 患者ID
+    - patient_no
+  inpatient_no:
+    - inpatient_no
+    - inpatientno
+    - 住院号
+    - hospitalization_no
+  icd10:
+    - icd10
+    - icd_10
+    - ICD10
+    - diagnostic_code
+    - 诊断编码
+  item_code:
+    - item_code
+    - itemcode
+    - 项目代码
+    - charge_code
+    - 收费代码
+  item_name:
+    - item_name
+    - itemname
+    - 项目名称
+    - charge_name
+    - 收费名称
+    - item
+  quantity:
+    - quantity
+    - qty
+    - 数量
+    - num
+  unit_price:
+    - unit_price
+    - unitprice
+    - 单价
+    - price
+    - price_per_unit
+  amount:
+    - amount
+    - amt
+    - 金额
+    - total
+    - total_amount
+  return_date:
+    - return_date
+    - returndate
+    - 返回日期
+    - 审核日期
+    - audit_date
+    - return_time
+  audit_result:
+    - audit_result
+    - auditresult
+    - 审核结果
+    - result
+    - 审批结果
+  department:
+    - department
+    - dept
+    - 科室
+    - department_name
+  deducted_amount:
+    - deducted_amount
+    - deductedamount
+    - 扣除金额
+    - 扣减金额
+    - deducted
+  return_reason:
+    - return_reason
+    - returnreason
+    - 返回原因
+    - 原因
+    - reason
+  insurance_type:
+    - insurance_type
+    - insurancetype
+    - 险种
+    - 医保类型
+    - insurance_category
+  hospital_code:
+    - hospital_code
+    - hospitalcode
+    - 医院代码
+    - hosp_code
+  invoice_no:
+    - invoice_no
+    - invoiceno
+    - 发票号
+    - invoice
+
+# 差异分类阈值配置
+discrepancy_thresholds:
+  # 单价差异容忍度（百分比），默认 0.01 表示 1%
+  price_tolerance: 0.01
+
+  # 数量差异容忍度（绝对值），默认 0.01
+  quantity_tolerance: 0.01
+
+  # 重复计费判定时间窗口（天数），默认 1 天
+  duplicate_time_window: 1
+
+  # 超出支付范围金额比例阈值（超过此比例认为是超出范围）
+  out_of_scope_ratio: 1.5
+
+  # 政策调整比例列表（用于检测DRG权重变化等）
+  policy_ratios:
+    - 0.85
+    - 0.9
+    - 0.95
+    - 1.05
+    - 1.1
+    - 1.15
+    - 1.2
+    - 1.25
+    - 1.3
+
+  # 政策调整比例容忍度（百分比）
+  policy_tolerance: 0.05
+
+# 科室列表（用于验证和筛选）
+department_list:
+  - 内科
+  - 外科
+  - 儿科
+  - 妇产科
+  - 骨科
+  - 神经科
+  - 心内科
+  - 呼吸科
+  - 消化科
+  - 肾内科
+  - 内分泌科
+  - 血液科
+  - 肿瘤科
+  - 眼科
+  - 耳鼻喉科
+  - 口腔科
+  - 皮肤科
+  - 感染科
+  - 急诊科
+  - 重症医学科
+  - 中医科
+  - 康复科
+  - 麻醉科
+  - 放射科
+  - 超声科
+  - 检验科
+  - 病理科
+  - 药剂科
+  - 营养科
+  - 其他
+
+# 超出支付范围关键词列表（用于识别审核结果中的超出范围标记）
+out_of_scope_keywords:
+  - 不在目录
+  - 超出范围
+  - 不符合
+  - 违规
+  - 自付
+  - 全自费
+  - 不予支付
+  - 项目不存在
+  - 目录外
+  - out_of_scope
+  - not_in_list
+
+# 数据加载配置
+data_loading:
+  # 严格模式（遇到错误记录时抛出异常而非仅警告）
+  strict_mode: false
+
+  # 默认编码
+  default_encoding: utf-8-sig
+
+  # 日期格式列表（按优先级尝试解析）
+  date_formats:
+    - "%Y-%m-%d"
+    - "%Y/%m/%d"
+    - "%Y%m%d"
+    - "%d/%m/%Y"
+    - "%m/%d/%Y"
+    - "%Y-%m-%d %H:%M:%S"
+    - "%Y/%m/%d %H:%M:%S"
+
+# 台账输出配置
+ledger_output:
+  # 默认输出格式
+  default_format: csv
+
+  # 默认输出目录
+  default_output_dir: output
+
+  # Excel格式化选项
+  excel:
+    # 表头背景色
+    header_bg_color: "D9E1F2"
+    # 差异金额正数颜色（蓝色）
+    positive_amount_color: "0000FF"
+    # 差异金额负数颜色（红色）
+    negative_amount_color: "FF0000"
+    # 自动调整列宽
+    auto_adjust_width: true
